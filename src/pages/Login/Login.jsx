@@ -53,7 +53,11 @@ const Login = () => {
       }
     } catch (err) {
       console.error(err);
-      setError(err.response?.data?.error || "Invalid email or password");
+      if (!err.response) {
+        setError("Unable to connect to server. Please ensure the backend server is running.");
+      } else {
+        setError(err.response?.data?.error || "Invalid email or password");
+      }
     } finally {
       setLoading(false);
     }

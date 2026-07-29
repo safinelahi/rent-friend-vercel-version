@@ -12,8 +12,12 @@ import adminRoutes from './routes/admin.js';
 import productRoutes from './routes/products.js';
 import bookingRoutes from './routes/bookings.js';
 
+// Resolve dirname for ES Module
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 // Config Env variables
-dotenv.config();
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 // Connect Database
 connectDB();
@@ -22,14 +26,10 @@ const app = express();
 
 // Middlewares
 app.use(cors({
-  origin: '*', // Allow all origins for development
+  origin: '*',
   credentials: true
 }));
 app.use(express.json());
-
-// Resolve dirname for ES Module
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 // Serve uploads statically
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
@@ -46,7 +46,7 @@ app.get('/', (req, res) => {
   res.send('Rent Friend API is running');
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);

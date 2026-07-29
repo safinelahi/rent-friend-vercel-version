@@ -41,7 +41,11 @@ const SignUp = () => {
       }
     } catch (err) {
       console.error(err);
-      setError(err.response?.data?.error || "Registration failed. Please check your credentials.");
+      if (!err.response) {
+        setError("Unable to connect to server. Please ensure the backend server is running.");
+      } else {
+        setError(err.response?.data?.error || "Registration failed. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
