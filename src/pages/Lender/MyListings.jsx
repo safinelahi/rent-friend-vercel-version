@@ -3,16 +3,11 @@ import { FiPlus, FiEdit2, FiTrash2, FiEye, FiEyeOff, FiZap } from 'react-icons/f
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import api from '../../api/axios';
+import { getImageUrl } from '../../utils/imageUrl';
 
 const MyListings = () => {
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const getImageUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
-  };
 
   const fetchListings = async () => {
     try {

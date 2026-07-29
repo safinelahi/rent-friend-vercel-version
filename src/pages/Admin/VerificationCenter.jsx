@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { FiCheck, FiX, FiInfo, FiZap, FiUser, FiMaximize2, FiUserCheck } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../api/axios';
+import { getImageUrl } from '../../utils/imageUrl';
 
 const VerificationCenter = () => {
   // Get all users who uploaded NID files and are waiting for approval
@@ -48,12 +49,6 @@ const VerificationCenter = () => {
       console.error("Error processing verification:", err);
       alert("Action failed: " + (err.response?.data?.error || "Server error"));
     }
-  };
-
-  const getImageUrl = (path) => {
-    if (!path) return '';
-    if (path.startsWith('http')) return path;
-    return `http://localhost:5000${path}`;
   };
 
   return (

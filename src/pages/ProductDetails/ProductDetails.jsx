@@ -8,6 +8,7 @@ import {
 } from 'react-icons/fi';
 import api from '../../api/axios';
 import { AppContext } from '../../context/AppContext';
+import { getImageUrl } from '../../utils/imageUrl';
 import LimitModal from '../../components/modals/LimitModal';
 
 const ProductDetails = () => {
@@ -21,12 +22,6 @@ const ProductDetails = () => {
   const [selectedTier, setSelectedTier] = useState("1");
   const [pickupDate, setPickupDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
-
-  const getImageUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
-  };
 
   // Fetch product from backend
   useEffect(() => {

@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { AppContext } from "../../context/AppContext";
 import api from "../../api/axios";
+import { getImageUrl } from "../../utils/imageUrl";
 
 const RenterDashboard = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -29,12 +30,6 @@ const RenterDashboard = () => {
   };
 
   const sessionStatus = activeGear ? getSessionStatus(activeGear.status) : 'approval';
-
-  const getImageUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
-  };
 
   const handleLogout = () => { logout(); navigate("/"); };
 

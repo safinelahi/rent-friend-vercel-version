@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fi';
 import api from '../../api/axios';
 import { AppContext } from '../../context/AppContext';
+import { getImageUrl } from '../../utils/imageUrl';
 
 const Checkout = () => {
   const { id } = useParams();
@@ -30,12 +31,6 @@ const Checkout = () => {
   const [paymentMethod, setPaymentMethod] = useState(null); 
   const [error, setError] = useState(false);
   const [isEditingTrip, setIsEditingTrip] = useState(false);
-
-  const getImageUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
-  };
 
   useEffect(() => {
     const fetchProduct = async () => {

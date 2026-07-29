@@ -6,6 +6,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import api from '../../api/axios';
+import { getImageUrl } from '../../utils/imageUrl';
 
 const LenderDashboard = () => {
   const [stats, setStats] = useState({
@@ -19,12 +20,6 @@ const LenderDashboard = () => {
   const [listings, setListings] = useState([]);
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const getImageUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
-  };
 
   const fetchLenderData = async () => {
     try {

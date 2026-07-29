@@ -2,16 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { FiClock, FiCheckCircle, FiRotateCcw, FiUser, FiZap } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../api/axios';
+import { getImageUrl } from '../../utils/imageUrl';
 
 const LenderBookingManager = () => {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const getImageUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
-  };
 
   const fetchBookings = async () => {
     try {

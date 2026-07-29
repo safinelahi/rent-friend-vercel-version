@@ -2,13 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaStar } from 'react-icons/fa';
 import { FiMapPin, FiArrowRight, FiHash } from 'react-icons/fi';
+import { getImageUrl } from '../utils/imageUrl';
 
 const RentalCard = ({ item }) => {
-  const getImageUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
-  };
 
   return (
     <Link to={`/product/${item._id || item.id}`} className="group block h-full">

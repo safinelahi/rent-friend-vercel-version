@@ -5,6 +5,7 @@ import {
 } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../api/axios';
+import { getImageUrl } from '../../utils/imageUrl';
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState({
@@ -22,12 +23,6 @@ const AdminDashboard = () => {
   
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-
-  const getImageUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
-  };
 
   const fetchStats = async () => {
     try {

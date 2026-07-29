@@ -2,16 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { FiAlertTriangle, FiCheckCircle, FiImage, FiZap, FiCamera } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import api from '../../api/axios';
+import { getImageUrl } from '../../utils/imageUrl';
 
 const ReturnAudit = () => {
   const [returns, setReturns] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  const getImageUrl = (url) => {
-    if (!url) return '';
-    if (url.startsWith('http')) return url;
-    return `http://localhost:5000${url}`;
-  };
 
   const fetchReturns = async () => {
     try {
